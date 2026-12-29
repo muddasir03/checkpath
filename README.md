@@ -37,8 +37,8 @@ npm run checkpath -- run "http://localhost:5173/?fault=delivery"   # blocked
 ```
 
 Each run gives `passed`, `blocked` (the shop stopped the customer) or `error` (the tool failed,
-which says nothing about the shop), with a report and a screenshot of every key press. It never
-places an order. See [the guide](docs/USAGE.md) for AI models, replay and safety.
+which says nothing about the shop), with a report and a screenshot of every key press. **Use only test
+shops that cannot take real orders.** See [the guide](docs/USAGE.md) for AI models, replay and safety.
 
 ## Results
 
@@ -50,8 +50,8 @@ one open-source shop. [Full results](docs/RESULTS.md) · [How it works](docs/HOW
 
 A pass does **not** mean a site is accessible or legally compliant. The most serious limits:
 
-- Order buttons are recognised in English only. **Use it only on test shops that cannot take a
-  real order** ([#1](https://github.com/muddasir03/checkpath/issues/1)).
+- Checkpath refuses common order and payment labels in several languages, but can miss
+  unfamiliar wording ([#1](https://github.com/muddasir03/checkpath/issues/1)).
 - Arrow keys are tried in common menus, toolbars and tab lists. Other widgets that need them,
   such as custom ones, can still cause a false `blocked`.
 - Embedded frames, such as many card widgets, cannot be read.

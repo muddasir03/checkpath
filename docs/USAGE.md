@@ -27,7 +27,7 @@ Each run writes `report.html`, `result.json` and one screenshot per key press to
 | `blocked` | The shop stopped the customer | 1 |
 | `error` | The tool failed. This says nothing about the shop | 2 |
 
-The journey stops on the payment page. It never places an order.
+The goal is to stop at payment. **Use only test shops that cannot take real orders.**
 
 ### Fix, retest and replay
 
@@ -78,8 +78,9 @@ npm run checkpath -- run "http://localhost:5173/" --ai claude
 - **The model never gives the verdict.** `blocked` needs proof: a real control the
   keyboard cannot reach, or an element only a mouse can use. If the model gets lost,
   the result is `error`.
-- **It cannot order.** Order and pay buttons are refused, typed text comes from fixed
-  made-up details, and the run stops at the payment page.
+- **Order checks.** Checkpath refuses labels such as “Complete checkout”, “Purchase” and
+  “注文を確定する” before sending any keys. “Checkout” is still allowed. The same check
+  applies to saved runs. Unfamiliar wording can slip through. Typed details are made up.
 - **Limits.** A run stops after 30 actions, or about $0.10 with Claude. Change them
   with `--max-actions` and `--max-cost`.
 - **Privacy.** A local model keeps page text on your computer. With Claude, the text of
