@@ -1,7 +1,7 @@
 import type { Page } from 'playwright';
 import type { Node } from '../browser/snapshot.ts';
 import { reach } from './actions.ts';
-import { ORDERS } from './perform.ts';
+import { isOrderControl } from './perform.ts';
 import type { Keyboard } from './types.ts';
 
 /**
@@ -40,7 +40,7 @@ const COMPLETE = `(() => {
  * is never pressed. Throws Blocked if Tab cannot get to it.
  */
 async function reachesOrderButton(page: Page, keyboard: Keyboard, nodes: Node[]) {
-  const button = nodes.find((n) => n.role === 'button' && ORDERS.test(n.name) && !n.disabled);
+  const button = nodes.find((n) => n.role === 'button' && isOrderControl(n.name) && !n.disabled);
   if (!button) return false;
   const headings = nodes.filter((n) => n.role === 'heading').map((n) => n.name);
   if (!headings.some((h) => /^payment( method| details)?$/i.test(h))) return false;

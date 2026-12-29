@@ -4,7 +4,7 @@ import { readPage, type Node } from '../browser/snapshot.ts';
 import { findCause, findUnnamedButton, type Cause } from '../detect/findCause.ts';
 import { Blocked } from '../journey/actions.ts';
 import { reachedPayment } from '../journey/payment.ts';
-import { ORDERS, perform } from '../journey/perform.ts';
+import { isOrderControl, perform } from '../journey/perform.ts';
 import type { Action, Keyboard } from '../journey/types.ts';
 import type { Decide, Decision } from './decision.ts';
 import { nextField } from './fillForm.ts';
@@ -146,7 +146,7 @@ export async function runAgent(session: Session): Promise<void> {
       reject('it has no name, so a blind customer cannot know what it does');
       continue;
     }
-    if (ORDERS.test(name)) {
+    if (isOrderControl(name)) {
       reject('ordering and paying are forbidden');
       continue;
     }

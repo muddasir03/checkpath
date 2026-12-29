@@ -42,8 +42,8 @@
       <em>blocked</em> needs proof.</li>
     <li><strong>No mouse, and no CSS selectors.</strong> Controls are found by role and name, so
       the tool cannot reach something a keyboard user could not.</li>
-    <li><strong>It cannot order.</strong> Order and pay buttons are refused, the details typed are
-      made up, and the run stops before payment.</li>
+    <li><strong>Stop at payment.</strong> Checkpath refuses recognised order and payment buttons
+      and types only made-up details.</li>
     <li><strong>Page text is data.</strong> Text on a shop's page is never treated as an
       instruction to the model, and the model can only choose from a fixed set of actions.</li>
   </ul>
@@ -89,8 +89,8 @@
     <li>It tests one keyboard path. It is not a screen reader and does not check what is announced,
       visible focus or contrast.</li>
     <li>Embedded frames, such as many card widgets, and closed web components cannot be read.</li>
-    <li>It works in English only. On another language it may not recognise an order button, so it
-      belongs on test shops that cannot take a real order.</li>
+    <li>The journey relies on English. The order check recognises some labels in other languages
+      but can miss unfamiliar wording. Use only test shops that cannot take real orders.</li>
     <li>Arrow keys are tried in common menus, toolbars and tab lists. Other widgets that need them,
       such as custom ones, can still cause a false <em>blocked</em>.</li>
     <li>With the model, fields that have no name are missed. The run ends in <em>error</em>.</li>

@@ -141,10 +141,14 @@ describe('a journey steered by a model', () => {
   });
 
   it('refuses to order, whatever the model says', async () => {
-    const model = scripted([act('activate', 'button', 'Place order')]);
+    const model = scripted([
+      act('activate', 'button', 'Place order'),
+      act('activate', 'link', 'Complete checkout'),
+    ]);
     const result = await run(model.decide);
 
     expect(model.seen[1]!.history[0]).toContain('forbidden');
+    expect(model.seen[2]!.history[1]).toContain('forbidden');
     expect(result.steps).toEqual([]);
   });
 

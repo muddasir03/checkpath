@@ -38,9 +38,10 @@ certificate.
 
 **Language and test details**
 
-- English only. Form fields, the payment page and order buttons are recognised by English
-  wording. **On a shop in another language it may not recognise an order button**, so use it
-  only on a test shop that cannot take a real order. ([#1](https://github.com/muddasir03/checkpath/issues/1))
+- Form fields and payment pages still rely on English wording. The order check also recognises
+  some Spanish, Portuguese, French, German, Italian, Japanese, Chinese and Korean labels.
+  It checks the accessible name, so it can miss an unfamiliar label or refuse a harmless one.
+  **Use only test shops that cannot take real orders.** ([#1](https://github.com/muddasir03/checkpath/issues/1))
 - One set of made-up details, with a United States address.
 
 **The AI model**

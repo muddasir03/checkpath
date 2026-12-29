@@ -165,6 +165,15 @@ describe('a one-page checkout', () => {
     expect(await reached(checkout({}))).toBe(true);
   });
 
+  it('recognises an order label in another language without pressing it', async () => {
+    const order = '<button onclick="window.ordered = true">Jetzt kaufen</button>';
+    expect(await reached(checkout({ order }))).toBe(true);
+  });
+
+  it('does not count an ordinary Checkout button as an order', async () => {
+    expect(await reached(checkout({ order: '<button>Checkout</button>' }))).toBe(false);
+  });
+
   it.each([
     ['a required field is empty', { email: '' }],
     ['no delivery method is chosen', { checked: '' }],

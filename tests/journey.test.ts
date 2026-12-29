@@ -108,6 +108,18 @@ describe('the keyboard journey', () => {
     expect(result.blockedAt?.selector).toBeUndefined();
   });
 
+  it('refuses an order in a saved journey before pressing any keys', async () => {
+    const result = await runJourney({
+      url: shopUrl,
+      goal: 'Buy one cup',
+      outputDir: join(outputDir, 'refused'),
+      replay: [{ task: 'Checkout', kind: 'activate', role: 'button', name: '注文を確定する' }],
+    });
+    expect(result.status).toBe('error');
+    expect(result.error).toContain('Refused to press');
+    expect(result.steps).toEqual([]);
+  });
+
   it('replays a passed run without a model, on the good shop and the faulty one', async () => {
     await run(shopUrl, 'record');
     const replay = await readActions(join(outputDir, 'record', 'result.json'));

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { activate, Blocked, chooseRadio, MAX_TABS } from '../src/journey/actions.ts';
+import { perform } from '../src/journey/perform.ts';
 import type { Focused, Keyboard } from '../src/journey/types.ts';
 
 const control = (id: number, role: string, name: string): Focused => ({ id, role, name });
@@ -29,6 +30,35 @@ function fakePage(stops: Focused[][], readable = true) {
   };
   return { keyboard, keys };
 }
+
+describe('order controls', () => {
+  it.each([
+    'Place my order', 'Pay $12', 'Buy now', 'Confirm purchase',
+    'Complete checkout', 'FINISH   CHECKOUT', 'Complete check-out', 'Submit payment',
+    'Purchase', 'Ｐｕｒｃｈａｓｅ！', 'Purchase now', 'Purchase — $12.50',
+    'Pagar ahora', 'Realizar pedido', 'Finalizar a compra', 'Commander et payer',
+    'Payer 19,90 €', 'Payer maintenant', 'Effettua l’ordine', '支払う', '今すぐ購入する',
+    'Passer la commande', 'Jetzt kaufen', 'Zahlungspflichtig bestellen', 'Paga ora',
+    '購入', '今すぐ購入', '支払いを確定', 'Comprar ahora', '立即支付', '确认付款',
+    '注文を確定する', '購入を確定する', '今すぐ支払う', '提交订单', '立即付款', '결제하기',
+  ])('refuses "%s" before sending any keys', async (name) => {
+    const page = fakePage([[control(1, 'button', name)]]);
+    const action = { task: 'Checkout', kind: 'activate', role: 'button', name } as const;
+    await expect(perform(page.keyboard, action)).rejects.toThrow('Refused to press');
+    expect(page.keys).toEqual([]);
+  });
+
+  it.each([
+    'Checkout', 'Proceed to checkout', 'Continue to payment', 'Review order',
+    'Purchase history', 'Payer details', 'Repurchase history', '注文履歴', 'レジに進む', '購入手続きへ',
+    'Confirm payment method', '付款方式', '选择付款方式', '支払い方法', '購入履歴',
+    'Weiter zur Kasse', 'Ir al carrito', '결제 수단', 'Payment options',
+  ])('still activates "%s"', async (name) => {
+    const page = fakePage([[control(1, 'button', name)]]);
+    await perform(page.keyboard, { task: 'Checkout', kind: 'activate', role: 'button', name });
+    expect(page.keys).toEqual(['Tab', 'Enter']);
+  });
+});
 
 describe('activate', () => {
   it('tabs to the control and presses Enter', async () => {
