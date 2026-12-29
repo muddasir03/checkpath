@@ -17,8 +17,11 @@ certificate.
 
 - Controls inside embedded frames, such as many card and address widgets, and inside closed
   web components cannot be read. Looking for one ends in `error`. ([#4](https://github.com/muddasir03/checkpath/issues/4))
-- Menus, tabs and toolbars that are moved through with arrow keys are not handled. A control
-  inside one may be reported as `blocked` when a keyboard user can reach it. ([#5](https://github.com/muddasir03/checkpath/issues/5))
+- Checkpath tries arrow keys in menus, menu bars, toolbars and tab lists that move focus
+  between items using `tabindex="0"` and `tabindex="-1"` (roving tabindex). If it sees a
+  matching item but cannot reach it with arrows, it keeps tabbing for another match.
+  If none is reached, the result is `error`. Widgets that keep focus on a container
+  (`aria-activedescendant`) or use custom navigation keys are not supported. ([#5](https://github.com/muddasir03/checkpath/issues/5))
 - A mouse-only element is found only if it shows the wanted text and has its own mouse
   listener. A click handled by a parent element is not traced.
 - A custom radio group whose choices cannot be read is walked through, which selects them.

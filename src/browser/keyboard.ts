@@ -1,6 +1,6 @@
 import type { CDPSession, Page } from 'playwright';
 import type { Focused, Keyboard } from '../journey/types.ts';
-import { readFocused, readRadioGroup } from './accessibility.ts';
+import { readArrowGroup, readFocused, readRadioGroup } from './accessibility.ts';
 
 /** Is told about every key press, with what has focus afterwards. */
 export type OnKey = (key: string, focused: Focused | null) => Promise<void>;
@@ -21,5 +21,6 @@ export function createKeyboard(page: Page, cdp: CDPSession, onKey?: OnKey): Keyb
       return after(`type "${text}"`);
     },
     radioGroup: () => readRadioGroup(cdp),
+    arrowGroup: () => readArrowGroup(cdp),
   };
 }

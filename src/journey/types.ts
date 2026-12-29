@@ -28,6 +28,8 @@ export interface Keyboard {
   type(text: string): Promise<Focused | null>;
   /** Reads, without pressing anything, the choices in the focused radio's group. */
   radioGroup(): Promise<Focused[] | null>;
+  /** Reads a roving-tabindex widget and its orientation without moving focus. */
+  arrowGroup(): Promise<{ choices: Focused[]; direction: 'horizontal' | 'vertical' } | null>;
 }
 
 /** One key press. Role, name and state describe what has focus after the press. */

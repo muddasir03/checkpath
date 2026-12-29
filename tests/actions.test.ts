@@ -22,6 +22,7 @@ function fakePage(stops: Focused[][], readable = true) {
     async type() {
       return null;
     },
+    arrowGroup: async () => null,
     async radioGroup() {
       return readable ? stops[stop]! : null;
     },
@@ -58,6 +59,7 @@ describe('activate', () => {
       press: async () => control(id++, 'link', 'More'),
       type: async () => null,
       radioGroup: async () => null,
+      arrowGroup: async () => null,
     };
     const error = await activate(endless, 'button', 'Checkout').catch((e: unknown) => e);
     expect(error).not.toBeInstanceOf(Blocked);

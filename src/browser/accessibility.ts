@@ -94,3 +94,43 @@ export async function readRadioGroup(cdp: CDPSession): Promise<Focused[] | null>
   }
   return choices;
 }
+
+/** Only inspect roving-tabindex widgets whose focus is on one of their own items. */
+const ARROW_GROUP = `(() => {
+  const focused = ${FOCUSED};
+  const selector = '[role="toolbar"], [role="menu"], [role="menubar"], [role="tablist"]';
+  const group = focused?.closest(selector);
+  if (!group || group === focused || !focused.hasAttribute('tabindex')) return null;
+  const items = [...group.querySelectorAll('[tabindex]')].filter(
+    item => item.closest(selector) === group &&
+      (item.tabIndex === 0 || item.tabIndex === -1),
+  );
+  if (!items.includes(focused) || !items.some(item => item.tabIndex === -1)) return null;
+  const orientation = group.getAttribute('aria-orientation');
+  const vertical = orientation === 'vertical' ||
+    (orientation !== 'horizontal' && group.getAttribute('role') === 'menu');
+  return [vertical, ...items];
+})()`;
+
+/** The same accessibility-tree role/name lookup used to check the actual focused item. */
+export async function readArrowGroup(cdp: CDPSession): Promise<{
+  choices: Focused[];
+  direction: 'horizontal' | 'vertical';
+} | null> {
+  const { result } = await cdp.send('Runtime.evaluate', { expression: ARROW_GROUP });
+  if (!result.objectId) return null;
+  const { result: properties } = await cdp.send('Runtime.getProperties', {
+    objectId: result.objectId,
+    ownProperties: true,
+  });
+  const choices: Focused[] = [];
+  let direction: 'horizontal' | 'vertical' = 'horizontal';
+  for (const property of properties) {
+    if (property.name === '0') {
+      direction = property.value?.value ? 'vertical' : 'horizontal';
+    } else if (/^\d+$/.test(property.name) && property.value?.objectId) {
+      choices.push(await readElement(cdp, property.value.objectId));
+    }
+  }
+  return { choices, direction };
+}
