@@ -52,8 +52,8 @@ A pass does **not** mean a site is accessible or legally compliant. The most ser
 
 - Order buttons are recognised in English only. **Use it only on test shops that cannot take a
   real order** ([#1](https://github.com/muddasir03/checkpath/issues/1)).
-- Menus and tabs moved through with arrow keys can cause a false `blocked`
-  ([#5](https://github.com/muddasir03/checkpath/issues/5)).
+- Arrow keys are tried in common menus, toolbars and tab lists. Other widgets that need them,
+  such as custom ones, can still cause a false `blocked`.
 - Embedded frames, such as many card widgets, cannot be read.
 - It is not a screen reader, and no blind person has tested it yet.
 
